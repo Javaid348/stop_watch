@@ -9,15 +9,15 @@
 <body>
     <div class="stopwatch-container">
         <h1>Stopwatch</h1>
-        <div id="display" class="display">00:00:00</div>
+        <div id="display" class="display">00:00:00.00</div>
         <div class="controls">
-            <button id="startStopBtn" class="btn start">Start</button>
-            <button id="resetBtn" class="btn reset">Reset</button>
+            <button id="startStopBtn" class="btn start" aria-label="Start or Pause stopwatch">Start</button>
+            <button id="resetBtn" class="btn reset" aria-label="Reset stopwatch">Reset</button>
         </div>
-        <ul id="lapList" class="lap-list">
+        <ul id="lapList" class="lap-list" aria-label="Lap times" aria-live="polite">
             <!-- Lap times will be added here by JavaScript -->
         </ul>
-        <button id="lapBtn" class="btn lap">Lap</button>
+        <button id="lapBtn" class="btn lap" aria-label="Record lap time">Lap</button>
     </div>
 
     <script src="scripts.js"></script>

@@ -12,17 +12,16 @@ document.addEventListener('DOMContentLoaded', () => {
     let lapCounter = 0;
 
     function formatTime(ms) {
-        const totalSeconds = Math.floor(ms / 1000);
-        const hours = Math.floor(totalSeconds / 3600);
-        const minutes = Math.floor((totalSeconds % 3600) / 60);
-        const seconds = totalSeconds % 60;
-        const milliseconds = Math.floor((ms % 1000) / 10); // Get two digits for milliseconds
+        const hours = Math.floor(ms / 3600000);
+        const minutes = Math.floor((ms % 3600000) / 60000);
+        const seconds = Math.floor((ms % 60000) / 1000);
+        const centiseconds = Math.floor((ms % 1000) / 10);
 
         return (
             String(hours).padStart(2, '0') + ':' +
             String(minutes).padStart(2, '0') + ':' +
-            String(seconds).padStart(2, '0') // + '.' +
-            // String(milliseconds).padStart(2, '0') // Uncomment for milliseconds display
+            String(seconds).padStart(2, '0') + '.' +
+            String(centiseconds).padStart(2, '0')
         );
     }
 
@@ -32,13 +31,12 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     function startStopwatch() {
-        startTime = Date.now() - elapsedTime; // Adjust startTime if resuming
-        timerInterval = setInterval(updateTime, 10); // Update every 10ms for smooth display
+        startTime = Date.now() - elapsedTime;
+        timerInterval = setInterval(updateTime, 10);
         isRunning = true;
         startStopBtn.textContent = 'Pause';
-        startStopBtn.classList.remove('start');
         startStopBtn.classList.add('running');
-        lapBtn.disabled = false; // Enable lap button when running
+        lapBtn.disabled = false;
     }
 
     function pauseStopwatch() {
@@ -46,21 +44,19 @@ document.addEventListener('DOMContentLoaded', () => {
         isRunning = false;
         startStopBtn.textContent = 'Start';
         startStopBtn.classList.remove('running');
-        startStopBtn.classList.add('start');
-        lapBtn.disabled = true; // Disable lap button when paused
+        lapBtn.disabled = true;
     }
 
     function resetStopwatch() {
         clearInterval(timerInterval);
         isRunning = false;
         elapsedTime = 0;
-        display.textContent = '00:00:00';
+        display.textContent = '00:00:00.00';
         startStopBtn.textContent = 'Start';
         startStopBtn.classList.remove('running');
-        startStopBtn.classList.add('start');
-        lapList.innerHTML = ''; // Clear lap list
+        lapList.innerHTML = '';
         lapCounter = 0;
-        lapBtn.disabled = true; // Disable lap button initially
+        lapBtn.disabled = true;
     }
 
     function recordLap() {

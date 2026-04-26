@@ -58,7 +58,7 @@ h1 {
     color: white;
 }
 
-.btn.start.running { /* Style for when it's running (Pause button) */
+.btn.running { /* Style for when it's running (Pause button) */
     background-color: #ffc107; /* Yellow for pause */
     color: #333;
 }
@@ -71,17 +71,25 @@ h1 {
 .btn.lap {
     background-color: #17a2b8; /* Blue for lap */
     color: white;
-    margin-top: 10px; /* Space from other controls */
-    width: calc(100% - 30px); /* Adjust width to fit container with padding */
-    max-width: none; /* Override max-width for this button */
+    width: 100%;
+    max-width: none;
+    margin-top: 15px;
 }
 
-.btn:hover {
+.btn:disabled {
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+    transform: none;
+    box-shadow: none;
+}
+
+.btn:hover:not(:disabled) {
     transform: translateY(-2px);
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
 }
 
-.btn.start:active, .btn.reset:active, .btn.lap:active {
+.btn:active:not(:disabled) {
     transform: translateY(0);
 }
 
@@ -89,10 +97,29 @@ h1 {
     list-style: none;
     padding: 0;
     margin-top: 20px;
-    max-height: 150px; /* Limit height for scrollability */
-    overflow-y: auto; /* Enable scrolling */
+    max-height: 200px; /* Increased height */
+    overflow-y: auto;
     border-top: 1px solid #4a5059;
     padding-top: 15px;
+}
+
+/* Custom Scrollbar for Lap List */
+.lap-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.lap-list::-webkit-scrollbar-track {
+    background: #3a3f47;
+    border-radius: 4px;
+}
+
+.lap-list::-webkit-scrollbar-thumb {
+    background: #61dafb;
+    border-radius: 4px;
+}
+
+.lap-list::-webkit-scrollbar-thumb:hover {
+    background: #4fa8c7;
 }
 
 .lap-list li {
